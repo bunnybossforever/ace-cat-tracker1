@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACE CAT 99.5+ PERCENTILE</title>
+<meta name="claude:search" content="A mobile-first CAT exam study tracker in an Apple-style design. Log daily study tasks with date, subject, topic notes and hours, then see bar and pie chart analysis. Shows a different Bible verse each day. Sized for a OnePlus 11R phone; installable to the home screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#F5F5F7;--card:#FFFFFF;--bd:rgba(0,0,0,.08);--tx:#1d1d1f;--tx2:#6e6e73;--glass:rgba(245,245,247,.72);--blue:#0A84FF;--seg:rgba(118,118,128,.12);--shadow:0 8px 30px rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--bd:rgba(255,255,255,.12);--tx:#f5f5f7;--tx2:#98989f;--glass:rgba(0,0,0,.62);--seg:rgba(118,118,128,.3);--shadow:none}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--bd:rgba(255,255,255,.12);--tx:#f5f5f7;--tx2:#98989f;--glass:rgba(0,0,0,.62);--seg:rgba(118,118,128,.3);--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#app{position:relative;width:100%;height:100%;max-width:412px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:600px){body{background:#d2d2d7}#app{height:min(860px,96vh);border-radius:44px;border:10px solid #111;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+nav{position:absolute;top:0;left:0;right:0;z-index:10;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--bd);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px}
+.top{display:flex;align-items:center;gap:6px;height:32px}
+.back{width:32px;height:32px;border:0;background:none;color:var(--blue);font-size:26px;line-height:1;padding:0;cursor:pointer;visibility:hidden}
+.back.on{visibility:visible}
+h1{flex:1;margin:0;text-align:center;font-size:14.5px;font-weight:700;letter-spacing:.2px;padding-right:32px}
+.seg{display:flex;background:var(--seg);border-radius:10px;padding:2px;margin-top:8px;position:relative}
+.seg button{flex:1;border:0;background:none;color:var(--tx);font:600 13px inherit;font-family:inherit;padding:7px 0;border-radius:8px;z-index:1;cursor:pointer}
+.seg i{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--card);border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.seg.b i{transform:translateX(100%)}
+main{flex:1;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 112px) 16px 40px;-webkit-overflow-scrolling:touch}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.verse{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;border:0}
+.verse small{opacity:.8;font-weight:600;letter-spacing:.6px;font-size:11px;text-transform:uppercase}
+.verse p{margin:8px 0 6px;font-size:15px;line-height:1.45;font-weight:500}
+.verse b{font-size:13px;opacity:.9}
+.btn{display:block;width:100%;border:0;background:var(--blue);color:#fff;font:600 16px inherit;font-family:inherit;padding:15px;border-radius:999px;cursor:pointer;margin:4px 0 16px}
+.btn:active{opacity:.8;transform:scale(.99)}
+.empty{text-align:center;color:var(--tx2);font-size:14px;padding:10px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.date{font-size:13px;color:var(--tx2);font-weight:500;line-height:1.4}
+.date b{color:var(--tx);font-size:15px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;color:#fff}
+.hrs{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--seg)}
+.learn{margin:12px 0 0;font-size:15px;line-height:1.45;word-break:break-word}
+.lbl{font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin-top:12px}
+.del{border:0;background:none;color:var(--tx2);font-size:12px;cursor:pointer;margin-top:10px;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid .card{margin:0;padding:14px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.sub{font-size:12px;color:var(--tx2);font-weight:600}
+h2{font-size:17px;margin:0 0 2px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px}
+.leg .d{width:10px;height:10px;border-radius:50%}
+.leg .bar{height:6px;border-radius:3px;margin-top:4px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:rgba(30,30,32,.92);color:#fff;font-size:12px;padding:7px 10px;border-radius:10px;opacity:0;transition:opacity .15s;backdrop-filter:blur(10px)}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:38px;z-index:21;background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .4s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;border:1px solid var(--bd)}
+.sheet.on{transform:none}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.sh b{font-size:17px}
+.sh button{border:0;background:none;color:var(--blue);font:500 16px inherit;font-family:inherit;cursor:pointer;padding:4px}
+.sb{flex:1;overflow-y:auto;padding:4px 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .hd button{border:0;background:var(--seg);color:var(--tx);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:14px}
+.cal .g span{font-size:11px;color:var(--tx2);font-weight:600;padding:4px 0}
+.cal .g button{border:0;background:none;color:var(--tx);font:500 14px inherit;font-family:inherit;height:36px;border-radius:50%;cursor:pointer}
+.cal .g button.t{color:var(--blue);font-weight:700}
+.cal .g button.s{background:var(--blue);color:#fff;font-weight:700}
+.sel{font-size:13px;color:var(--tx2);margin:8px 0 0;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 13px inherit;font-family:inherit;padding:9px 14px;border-radius:999px;cursor:pointer}
+.pill.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+input[type=text],textarea{width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:16px inherit;font-family:inherit;border-radius:14px;padding:12px;margin-top:8px;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:84px;resize:none}
+.step{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--seg);color:var(--tx);font-size:22px;cursor:pointer}
+.step output{font-size:32px;font-weight:700;min-width:90px;text-align:center}
+.chip{font-size:11px;font-weight:700;color:#fff;padding:3px 9px;border-radius:999px}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav>
+    <div class="top"><button class="back" id="back" aria-label="Back">&#8249;</button><h1>ACE CAT 99.5+ PERCENTILE</h1></div>
+    <div class="seg" id="seg"><i></i><button data-v="home">Home</button><button data-v="analysis">Analysis</button></div>
+  </nav>
+  <main id="main"></main>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet">
+    <div class="sh"><button id="cancel">Back</button><b>New Task</b><button id="save" style="font-weight:700">Save</button></div>
+    <div class="sb">
+      <div class="card cal" id="cal"></div>
+      <div class="lbl">Subject / Section</div>
+      <div class="pills" id="subs"></div>
+      <input type="text" id="custom" placeholder="Custom subject name" style="display:none">
+      <div class="lbl">What I Learned</div>
+      <textarea id="learn" placeholder="e.g. Time, Speed &amp; Distance – Circular Tracks"></textarea>
+      <button class="pill" id="ai" style="display:none;margin-top:8px">✨ AI auto-detect subject</button>
+      <div class="lbl">Hours Studied</div>
+      <div class="step"><button id="m">&minus;</button><output id="hv">2.0 h</output><button id="p">+</button></div>
+    </div>
+  </div>
+</div>
+<div id="tip"></div>
+<script>
+var SUBJ=[["QA","Quantitative Aptitude","#0A84FF"],["VARC","VARC","#BF5AF2"],["DILR","DILR","#FF9F0A"],["Mock","Mock Test","#30D158"]];
+var EXTRA=["#FF375F","#40C8E0","#FFD60A","#5E5CE6"];
+var VERSES=[["Philippians 4:13","I can do all things through Christ which strengtheneth me."],["Proverbs 3:5","Trust in the LORD with all thine heart; and lean not unto thine own understanding."],["Jeremiah 29:11","For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."],["Joshua 1:9","Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."],["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee."],["Colossians 3:23","And whatsoever ye do, do it heartily, as to the Lord, and not unto men."],["Proverbs 16:3","Commit thy works unto the LORD, and thy thoughts shall be established."],["Galatians 6:9","And let us not be weary in well doing: for in due season we shall reap, if we faint not."],["Psalm 121:1-2","I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD."],["2 Timothy 1:7","For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],["Psalm 37:5","Commit thy way unto the LORD; trust also in him; and he shall bring it to pass."],["Proverbs 22:29","Seest thou a man diligent in his business? he shall stand before kings."],["Ecclesiastes 9:10","Whatsoever thy hand findeth to do, do it with thy might."],["Isaiah 40:31","They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles."],["Matthew 6:33","But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."]];
+var tasks=[];try{tasks=JSON.parse(localStorage.getItem("cat_tasks")||"[]")}catch(e){}
+function persist(){try{localStorage.setItem("cat_tasks",JSON.stringify(tasks))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function pad(n){return(n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function fmt(s){var d=parse(s);return d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear()}
+function color(n){var i=SUBJ.findIndex(function(s){return s[1]==n});if(i>-1)return SUBJ[i][2];var c=[];tasks.forEach(function(t){if(c.indexOf(t.subject)<0&&!SUBJ.some(function(s){return s[1]==t.subject}))c.push(t.subject)});var j=c.indexOf(n);return EXTRA[(j<0?0:j)%EXTRA.length]}
+function short(n){var s=SUBJ.find(function(s){return s[1]==n});return s?s[0]:n}
+/* daily verse */
+function verse(){var n=new Date(),d=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return VERSES[(d*7)%VERSES.length]}
+/* routing */
+function view(){return location.hash=="#analysis"?"analysis":"home"}
+function go(h){location.hash=h}
+function render(){
+  var v=view(),open=location.hash=="#add";
+  $("seg").className="seg"+(v=="analysis"?" b":"");
+  $("back").className="back"+(v=="analysis"||open?" on":"");
+  $("sheet").classList.toggle("on",open);$("scrim").classList.toggle("on",open);
+  $("main").innerHTML=v=="home"?home():analysis();
+  if(v=="home"&&!open)$("main").scrollTop=$("main").scrollTop;
+}
+window.addEventListener("hashchange",function(){if(location.hash=="#add")initForm();render()});
+$("seg").onclick=function(e){var v=e.target.dataset&&e.target.dataset.v;if(v)go(v=="home"?"home":"analysis")};
+$("back").onclick=function(){history.length>1?history.back():go("home")};
+$("cancel").onclick=$("scrim").onclick=function(){go(view())};
+/* home */
+function home(){
+  var vs=verse();
+  var h='<div class="card verse"><small>Verse of the Day</small><p>&ldquo;'+esc(vs[1])+'&rdquo;</p><b>'+esc(vs[0])+' (KJV)</b></div>';
+  h+='<button class="btn" onclick="go(\'add\')">+ Add Task</button>';
+  var s=tasks.slice().sort(function(a,b){return(b.date+b.time).localeCompare(a.date+a.time)});
+  if(!s.length)return h+'<div class="empty">No tasks logged yet.</div>';
+  s.forEach(function(t){var d=parse(t.date);
+    h+='<div class="card"><div class="row"><div class="date"><b>'+fmt(t.date)+'</b><br>'+DN[d.getDay()]+' &middot; '+d.getFullYear()+' &middot; '+esc(t.time)+'</div><span class="badge" style="background:'+color(t.subject)+'">'+esc(short(t.subject))+'</span></div><div class="lbl">What you learned</div><p class="learn" style="margin-top:4px">'+esc(t.learned)+'</p><div class="row" style="margin-top:12px"><span class="hrs">'+t.hours+' h studied</span><button class="del" onclick="del(\''+t.id+'\')">Delete</button></div></div>'});
+  return h}
+window.del=function(id){tasks=tasks.filter(function(t){return t.id!=id});persist();render()};
+/* form */
+var F={date:"",sub:SUBJ[0][1],hrs:2,m:new Date()};
+function initForm(){var n=new Date();F.date=iso(n);F.m=new Date(n.getFullYear(),n.getMonth(),1);F.hrs=2;F.sub=SUBJ[0][1];$("learn").value="";$("custom").value="";drawCal();drawSubs();$("hv").textContent="2.0 h"}
+function drawCal(){var m=F.m,y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate(),td=iso(new Date());
+  var h='<div class="hd"><button onclick="mv(-1)">&#8249;</button><b>'+MN[mo]+' '+y+'</b><button onclick="mv(1)">&#8250;</button></div><div class="g">';
+  "SMTWTFS".split("").forEach(function(c){h+="<span>"+c+"</span>"});
+  for(var i=0;i<first;i++)h+="<i></i>";
+  for(var d=1;d<=dim;d++){var k=y+"-"+pad(mo+1)+"-"+pad(d);h+='<button class="'+(k==F.date?"s":k==td?"t":"")+'" onclick="pick(\''+k+'\')">'+d+"</button>"}
+  var p=parse(F.date),n=new Date();
+  $("cal").innerHTML=h+'</div><div class="sel">'+DN[p.getDay()]+', '+fmt(F.date)+' &middot; '+pad(n.getHours())+':'+pad(n.getMinutes())+'</div>'}
+window.mv=function(d){F.m=new Date(F.m.getFullYear(),F.m.getMonth()+d,1);drawCal()};
+window.pick=function(k){F.date=k;drawCal()};
+function drawSubs(){var h="";SUBJ.forEach(function(s){h+='<button class="pill'+(F.sub==s[1]?" on":"")+'" data-s="'+s[1]+'">'+s[1]+"</button>"});
+  h+='<button class="pill'+(F.sub=="__c"?" on":"")+'" data-s="__c">+ Custom</button>';$("subs").innerHTML=h;$("custom").style.display=F.sub=="__c"?"block":"none"}
+$("subs").onclick=function(e){var s=e.target.dataset&&e.target.dataset.s;if(s){F.sub=s;drawSubs()}};
+function setH(d){F.hrs=Math.max(.5,Math.min(16,F.hrs+d));$("hv").textContent=F.hrs.toFixed(1)+" h"}
+$("m").onclick=function(){setH(-.5)};$("p").onclick=function(){setH(.5)};
+$("save").onclick=function(){
+  var l=$("learn").value.trim(),s=F.sub=="__c"?$("custom").value.trim():F.sub;
+  if(!s){$("custom").focus();return}if(!l){$("learn").focus();return}
+  var n=new Date();tasks.push({id:Date.now()+"",date:F.date,time:pad(n.getHours())+":"+pad(n.getMinutes()),subject:s,learned:l,hours:F.hrs});
+  persist();history.length>1?history.back():go("home")};
+/* AI automation (runs when the claude.ai runtime is present) */
+var SAMPLE=null;
+try{if(window.claude&&claude.use)claude.use("sample").then(function(s){if(s){SAMPLE=s;$("ai").style.display="inline-block";if(view()=="analysis")render()}}).catch(function(){})}catch(e){}
+$("ai").onclick=async function(){
+  var l=$("learn").value.trim(),b=$("ai");if(!l){$("learn").focus();return}
+  b.textContent="Thinking…";
+  try{var r=await SAMPLE.json('Classify this CAT exam study note into exactly one of: "Quantitative Aptitude","VARC","DILR","Mock Test". Reply only with JSON {"subject":"...","clean":"tidy topic title under 80 characters"}. Note: '+l,{modelTier:"quick"});
+    var m=SUBJ.find(function(s){return s[1]==r.subject});
+    if(m){F.sub=m[1];drawSubs()}
+    if(r.clean)$("learn").value=String(r.clean).slice(0,120);
+    b.textContent="✨ Tagged: "+(m?m[0]:"no match")
+  }catch(e){b.textContent="✨ AI unavailable, try again"}
+};
+window.coach=async function(){
+  var o=$("coachOut"),b=$("coachBtn");b.disabled=true;b.textContent="Analysing…";
+  var data=tasks.slice(-40).map(function(t){return t.date+" | "+t.subject+" | "+t.hours+"h | "+t.learned}).join("\n");
+  try{var r=await SAMPLE('You are a coach for a student targeting 99.5+ percentile in CAT. From this study log give: (1) a 2-sentence insight on balance across QA, VARC and DILR, (2) the biggest gap, (3) a concrete plan for tomorrow with hour splits. Max 140 words, plain text, short lines.\n\n'+data,{onText:function(x){o.textContent=x.text},modelTier:"default",cache:false});o.textContent=r.text}
+  catch(e){o.textContent="Couldn’t reach the AI right now."}
+  b.disabled=false;b.textContent="✨ Refresh plan"};
+/* tooltip */
+var tip=$("tip");
+document.addEventListener("pointerover",tp);document.addEventListener("click",tp);
+function tp(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(!t){if(e.type=="click")tip.style.opacity=0;return}
+  tip.textContent=t.dataset.tip;tip.style.opacity=1;var r=t.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+"px"}
+document.addEventListener("pointerout",function(e){if(e.pointerType=="mouse")tip.style.opacity=0});
+/* analysis */
+function analysis(){
+  if(!tasks.length)return '<div class="card"><h2>No data yet</h2><p class="sub">Add a task on Home to see your analysis.</p></div>';
+  var days={},subs={},tot=0;
+  tasks.forEach(function(t){tot+=t.hours;days[t.date]=days[t.date]||{h:0,s:{}};days[t.date].h+=t.hours;days[t.date].s[t.subject]=1;subs[t.subject]=(subs[t.subject]||0)+t.hours});
+  var dk=Object.keys(days).sort(),sk=Object.keys(subs).sort(function(a,b){return subs[b]-subs[a]});
+  var h='<div class="grid"><div class="card"><div class="big" style="color:#0A84FF">'+tot.toFixed(1)+'</div><div class="sub">Total hours</div></div><div class="card"><div class="big" style="color:#BF5AF2">'+sk.length+'</div><div class="sub">Subjects studied</div></div><div class="card"><div class="big" style="color:#FF9F0A">'+dk.length+'</div><div class="sub">Days logged</div></div><div class="card"><div class="big" style="color:#30D158">'+(tot/dk.length).toFixed(1)+'</div><div class="sub">Avg hours / day</div></div></div>';
+  if(SAMPLE)h+='<div class="card"><h2>✨ AI Study Coach</h2><div class="sub">Insights and tomorrow’s plan from your log</div><div id="coachOut" style="white-space:pre-wrap;font-size:14px;line-height:1.5;margin-top:10px"></div><button class="btn" id="coachBtn" style="margin:12px 0 0" onclick="coach()">✨ Get AI study plan</button></div>';
+  /* bar */
+  var vis=dk.slice(-10),mx=Math.max.apply(null,vis.map(function(k){return days[k].h})),W=340,H=170,bw=W/vis.length,pal=["#0A84FF","#BF5AF2","#FF9F0A","#30D158","#FF375F","#40C8E0"];
+  var svg='<svg viewBox="0 0 '+W+' '+(H+26)+'" width="100%">';
+  vis.forEach(function(k,i){var bh=days[k].h/mx*(H-20),x=i*bw+bw*.15,d=parse(k);
+    svg+='<rect data-tip="'+DN[d.getDay()]+', '+fmt(k)+': '+days[k].h+' h" x="'+x+'" y="'+(H-bh)+'" width="'+bw*.7+'" height="'+bh+'" rx="6" fill="'+pal[i%pal.length]+'"/><text x="'+(x+bw*.35)+'" y="'+(H-bh-5)+'" font-size="10" text-anchor="middle" fill="currentColor">'+days[k].h+'</text><text x="'+(x+bw*.35)+'" y="'+(H+15)+'" font-size="9" text-anchor="middle" fill="#8e8e93">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'});
+  h+='<div class="card"><h2>Hours per day</h2><div class="sub">Last '+vis.length+' logged days</div>'+svg+'</svg></div>';
+  /* subjects */
+  h+='<div class="card"><h2>Subjects studied</h2><div class="sub">'+sk.length+' distinct overall</div><div class="chips">'+sk.map(function(s){return'<span class="chip" style="background:'+color(s)+'">'+esc(s)+'</span>'}).join("")+'</div>';
+  dk.slice().reverse().slice(0,7).forEach(function(k){var d=parse(k),ks=Object.keys(days[k].s);h+='<div class="lbl">'+DN[d.getDay()].slice(0,3)+', '+fmt(k)+' &middot; '+ks.length+' subject'+(ks.length>1?"s":"")+'</div><div class="chips">'+ks.map(function(s){return'<span class="chip" style="background:'+color(s)+'">'+esc(short(s))+'</span>'}).join("")+'</div>'});
+  h+='</div>';
+  /* pie */
+  var a=-Math.PI/2,R=80,C=100,p='<svg viewBox="0 0 200 200" width="220" style="display:block;margin:10px auto">';
+  if(sk.length==1)p+='<circle data-tip="'+esc(sk[0])+': '+subs[sk[0]]+' h (100%)" cx="'+C+'" cy="'+C+'" r="'+R+'" fill="'+color(sk[0])+'"/>';
+  else sk.forEach(function(s){var f=subs[s]/tot,b=a+f*2*Math.PI,x1=C+R*Math.cos(a),y1=C+R*Math.sin(a),x2=C+R*Math.cos(b),y2=C+R*Math.sin(b);
+    p+='<path data-tip="'+esc(s)+': '+subs[s]+' h ('+Math.round(f*100)+'%)" d="M'+C+' '+C+' L'+x1+' '+y1+' A'+R+' '+R+' 0 '+(f>.5?1:0)+' 1 '+x2+' '+y2+'Z" fill="'+color(s)+'" stroke="var(--card)" stroke-width="2"/>';a=b});
+  p+='<circle cx="'+C+'" cy="'+C+'" r="42" fill="var(--card)"/><text x="'+C+'" y="'+(C+2)+'" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">'+tot.toFixed(1)+'</text><text x="'+C+'" y="'+(C+18)+'" text-anchor="middle" font-size="10" fill="#8e8e93">hours</text></svg>';
+  h+='<div class="card"><h2>Time per subject</h2>'+p;
+  sk.forEach(function(s){var pc=Math.round(subs[s]/tot*100);h+='<div class="leg"><span class="d" style="background:'+color(s)+'"></span><div style="flex:1"><div class="row"><span>'+esc(s)+'</span><b>'+subs[s]+' h &middot; '+pc+'%</b></div><div class="bar" style="width:'+pc+'%;background:'+color(s)+'"></div></div></div>'});
+  return h+'</div>'}
+if(location.hash=="#add")initForm();
+render();
+</script>
+</body>
+</html>
